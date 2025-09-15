@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ '编辑图书' if book else '添加图书' }}</h2>
+<form method="post">
+  <label>标题<input name="title" required value="{{ book.title if book else '' }}"></label>
+  <label>作者<input name="author" required value="{{ book.author if book else '' }}"></label>
+  <label>ISBN<input name="isbn" required value="{{ book.isbn if book else '' }}"></label>
+  <label>总册数<input type="number" min="1" name="total_copies" value="{{ book.total_copies if book else 1 }}"></label>
+  <button type="submit">保存</button>
+  <a href="{{ url_for('main.list_books') }}" role="button" class="secondary">返回</a>
+ </form>
+{% endblock %}
+
