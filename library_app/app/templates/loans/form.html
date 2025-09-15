@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>新建借阅</h2>
+<form method="post">
+  <label>图书
+    <select name="book_id" required>
+      {% for b in books %}
+        <option value="{{ b.id }}" {{ 'disabled' if b.available_copies==0 else '' }}>{{ b.title }} ({{ b.available_copies }}/{{ b.total_copies }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>会员
+    <select name="member_id" required>
+      {% for m in members %}
+        <option value="{{ m.id }}">{{ m.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>借阅天数<input type="number" min="1" name="due_days" value="14"></label>
+  <button type="submit">保存</button>
+  <a href="{{ url_for('main.list_loans') }}" role="button" class="secondary">返回</a>
+ </form>
+{% endblock %}
+

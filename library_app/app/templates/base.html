@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图书管理系统</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <nav class="container-fluid">
+      <ul>
+        <li><strong>图书管理系统</strong></li>
+      </ul>
+      <ul>
+        <li><a href="{{ url_for('main.list_books') }}">图书</a></li>
+        <li><a href="{{ url_for('main.list_members') }}">会员</a></li>
+        <li><a href="{{ url_for('main.list_loans') }}">借阅</a></li>
+      </ul>
+    </nav>
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div>
+            {% for category, message in messages %}
+              <article class="{{ 'contrast' if category=='error' else '' }}">{{ message }}</article>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+  </html>
+
