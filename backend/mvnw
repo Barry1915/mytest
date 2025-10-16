@@ -1,0 +1,3 @@
+#!/bin/sh
+# Wrapper shim - users can run mvn if wrapper unavailable
+mvn "$@"
